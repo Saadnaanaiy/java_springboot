@@ -1,9 +1,11 @@
-
 package com.mycompany.formationspring.demo;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
-@RestController
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
 @RequestMapping("/users")
 public class UserController {
 
@@ -13,9 +15,10 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
-    // GET all users
+    // Display users in HTML template
     @GetMapping
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    public String getAllUsers(Model model) {
+        model.addAttribute("users", userRepository.findAll());
+        return "users"; // This refers to templates/users.html
     }
 }
